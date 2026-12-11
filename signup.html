@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Create an account — Bennie Cruzz Handyman Services</title>
+  <meta name="description" content="Create a Bennie Cruzz account to book and track handyman services.">
+  <meta name="theme-color" content="#0e4d43">
+  <link rel="icon" href="assets/img/favicon.png" type="image/png">
+  <link rel="apple-touch-icon" href="assets/img/favicon.png">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="Bennie Cruzz home">
+        <span class="brand-mark"><img src="assets/img/logo-mark.png" alt="" width="40" height="40" decoding="async"></span>
+        <span class="brand-text"><strong>Bennie Cruzz</strong><small>Handyman Services</small></span>
+      </a>
+      <button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false" aria-controls="nav">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+      <nav class="nav" id="nav" aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="index.html#services">Services</a>
+        <a href="index.html#reviews">Reviews</a>
+        <a href="track.html">Track booking</a>
+        <a class="btn btn-primary btn-sm" href="book.html">Book now</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="auth-wrap">
+    <aside class="auth-aside">
+      <span class="eyebrow">Join Bennie Cruzz</span>
+      <h2>Book in minutes. Keep everything together.</h2>
+      <p>Save your address and contact details, follow every job from booking to completion, and keep your receipts in one place.</p>
+      <div class="quote-lg">“Fast response, fair rates, and quality workmanship you can trust.”</div>
+      <p class="small" style="margin-top: 22px; color: rgba(255,255,255,0.55);">Benson Kasawa · Owner &amp; lead handyman</p>
+    </aside>
+
+    <section class="auth-main">
+      <div class="auth-card">
+        <h1>Create account</h1>
+        <p>All you need is a phone number or email address.</p>
+        <div class="form-error" id="authError" role="alert"></div>
+        <form id="signupForm" novalidate>
+          <div class="field">
+            <label for="name">Full name</label>
+            <input class="input" id="name" name="name" autocomplete="name" placeholder="e.g. Sarah Namusoke" required>
+          </div>
+          <div class="form-row">
+            <div class="field">
+              <label for="phone">Phone number</label>
+              <input class="input" id="phone" name="phone" type="tel" autocomplete="tel" placeholder="+27 78 000 0000">
+            </div>
+            <div class="field">
+              <label for="email">Email address</label>
+              <input class="input" id="email" name="email" type="email" autocomplete="email" placeholder="you@email.com">
+            </div>
+          </div>
+          <p class="form-note" style="margin: -8px 0 16px;">Add at least one so we can send booking updates and receipts.</p>
+          <div class="field">
+            <label for="address">Default address <span class="hint">(optional)</span></label>
+            <input class="input" id="address" name="address" autocomplete="street-address" placeholder="e.g. Knysna Heights, Knysna">
+          </div>
+          <div class="field">
+            <label for="password">Password</label>
+            <input class="input" id="password" name="password" type="password" autocomplete="new-password" placeholder="At least 8 characters" required minlength="8">
+            <span class="hint">Use at least 8 characters.</span>
+          </div>
+          <button class="btn btn-primary btn-block btn-lg" type="submit" id="signupSubmit">Create account</button>
+        </form>
+        <p class="auth-alt">Already have an account? <a href="login.html">Sign in</a></p>
+        <div class="auth-note">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.8 20 6v6c0 5-3.4 8.2-8 9.2C7.4 20.2 4 17 4 12V6l8-3.2Z"/><path d="M8.6 12l2.3 2.3 4.6-4.6"/></svg>
+          <span>Your details are only used to manage your bookings and receipts — never sold or shared.</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="assets/js/common.js"></script>
+  <script src="assets/js/auth.js"></script>
+</body>
+</html>

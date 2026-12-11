@@ -1,0 +1,13 @@
+{
+  "name": "bennie-cruzz-handyman",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Bennie Cruzz Handyman Services — customer website and owner dashboard (zero-dependency Node.js).",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=23.4.0"
+  }
+}

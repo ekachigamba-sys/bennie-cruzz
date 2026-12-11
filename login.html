@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sign in — Bennie Cruzz Handyman Services</title>
+  <meta name="description" content="Sign in to track your handyman bookings, receipts and reviews.">
+  <meta name="theme-color" content="#0e4d43">
+  <link rel="icon" href="assets/img/favicon.png" type="image/png">
+  <link rel="apple-touch-icon" href="assets/img/favicon.png">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="Bennie Cruzz home">
+        <span class="brand-mark"><img src="assets/img/logo-mark.png" alt="" width="40" height="40" decoding="async"></span>
+        <span class="brand-text"><strong>Bennie Cruzz</strong><small>Handyman Services</small></span>
+      </a>
+      <button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false" aria-controls="nav">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+      <nav class="nav" id="nav" aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="index.html#services">Services</a>
+        <a href="index.html#reviews">Reviews</a>
+        <a href="track.html">Track booking</a>
+        <a class="btn btn-primary btn-sm" href="book.html">Book now</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="auth-wrap">
+    <aside class="auth-aside">
+      <span class="eyebrow">Welcome back</span>
+      <h2>Your bookings, receipts and reviews in one place.</h2>
+      <p>Sign in to see upcoming visits, download payment receipts and leave a review once a job is completed.</p>
+      <div class="quote-lg">“No job is too small. Fast response, fair rates, and quality workmanship you can trust.”</div>
+      <p class="small" style="margin-top: 22px; color: rgba(255,255,255,0.55);">Benson Kasawa · Owner &amp; lead handyman</p>
+    </aside>
+
+    <section class="auth-main">
+      <div class="auth-card">
+        <h1>Sign in</h1>
+        <p>Use the email address or phone number on your account.</p>
+        <div class="form-error" id="authError" role="alert"></div>
+        <form id="loginForm" novalidate>
+          <div class="field">
+            <label for="identifier">Email or phone number</label>
+            <div class="input-group">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4.5 21a7.5 7.5 0 0 1 15 0"/></svg>
+              <input class="input" id="identifier" name="identifier" autocomplete="username" placeholder="you@email.com or +27…" required>
+            </div>
+          </div>
+          <div class="field">
+            <label for="password">Password</label>
+            <input class="input" id="password" name="password" type="password" autocomplete="current-password" placeholder="Your password" required>
+          </div>
+          <button class="btn btn-primary btn-block btn-lg" type="submit" id="loginSubmit">Sign in</button>
+        </form>
+        <p class="auth-alt">New here? <a href="signup.html?next=account.html">Create an account</a></p>
+        <div class="auth-note">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.8 20 6v6c0 5-3.4 8.2-8 9.2C7.4 20.2 4 17 4 12V6l8-3.2Z"/><path d="M8.6 12l2.3 2.3 4.6-4.6"/></svg>
+          <span>You can also book without an account and track the job using the reference we give you.</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="assets/js/common.js"></script>
+  <script src="assets/js/auth.js"></script>
+</body>
+</html>

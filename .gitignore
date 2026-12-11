@@ -1,0 +1,19 @@
+# Local database (contains customer data — never commit)
+data/*.db
+data/*.db-shm
+data/*.db-wal
+
+# Uploaded photos
+data/uploads/bookings/*
+data/uploads/reviews/*
+data/uploads/portfolio/*
+
+# Environment / secrets
+.env
+.env.*
+
+# Runtime noise
+*.log
+node_modules/
+Thumbs.db
+.DS_Store

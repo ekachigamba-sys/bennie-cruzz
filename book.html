@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Book a handyman — Bennie Cruzz Handyman Services</title>
+  <meta name="description" content="Book a leak repair, painting, carpentry, electrical, landscaping or general maintenance visit. Share your location and pay by Mobile Money.">
+  <meta name="theme-color" content="#0e4d43">
+  <link rel="icon" href="assets/img/favicon.png" type="image/png">
+  <link rel="apple-touch-icon" href="assets/img/favicon.png">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+</head>
+<body>
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="Bennie Cruzz home">
+        <span class="brand-mark"><img src="assets/img/logo-mark.png" alt="" width="40" height="40" decoding="async"></span>
+        <span class="brand-text"><strong>Bennie Cruzz</strong><small>Handyman Services</small></span>
+      </a>
+      <button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false" aria-controls="nav">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+      <nav class="nav" id="nav" aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="index.html#services">Services</a>
+        <a href="index.html#reviews">Reviews</a>
+        <a href="track.html">Track booking</a>
+        <a href="account.html">My account</a>
+        <a class="btn btn-primary btn-sm" href="book.html">Book now</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="booking-page">
+    <div class="container page-hero">
+      <div class="breadcrumb"><a href="index.html">Home</a> / Book a service</div>
+      <span class="eyebrow">Book a visit</span>
+      <h1>Tell us what needs fixing.</h1>
+      <p>Pick a service, choose a time and share your location. Benson reviews every request and confirms the visit before the day.</p>
+    </div>
+
+    <div class="container">
+      <div class="notice" id="accountBanner" style="display:none;"></div>
+
+      <div class="booking-layout" id="bookingLayout">
+        <form class="booking-form-card" id="bookingForm" novalidate>
+          <div class="form-error" id="bookingError" role="alert"></div>
+
+          <section class="form-section">
+            <div class="form-section-head">
+              <span class="step-kicker">1</span>
+              <div><h2>What do you need done?</h2><p>Choose the service closest to the job. You can explain more below.</p></div>
+            </div>
+            <div class="service-picker" id="servicePicker">
+              <div class="skeleton" style="height: 76px"></div>
+              <div class="skeleton" style="height: 76px"></div>
+            </div>
+            <input type="hidden" id="serviceId" name="serviceId">
+          </section>
+
+          <section class="form-section">
+            <div class="form-section-head">
+              <span class="step-kicker">2</span>
+              <div><h2>When should Benson come?</h2><p>Visits run Monday to Saturday, 7:00am – 7:00pm. Pick a slot that works for you.</p></div>
+            </div>
+            <div class="form-row">
+              <div class="field">
+                <label for="date">Preferred date</label>
+                <input class="input" type="date" id="date" name="date" required>
+              </div>
+              <div class="field">
+                <label for="time">Preferred time</label>
+                <select class="select" id="time" name="time" required></select>
+              </div>
+            </div>
+            <p class="form-note">Benson may call to confirm or suggest the nearest available slot.</p>
+          </section>
+
+          <section class="form-section">
+            <div class="form-section-head">
+              <span class="step-kicker">3</span>
+              <div><h2>Where is the job?</h2><p>Sharing GPS makes it much easier to find your property. You can also type the address or drop a pin.</p></div>
+            </div>
+            <div class="location-tools">
+              <button type="button" class="btn btn-dark btn-sm" id="shareLocation">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="2.6"/></svg>
+                Share my location
+              </button>
+              <a class="btn btn-outline btn-sm" id="openMaps" href="#" target="_blank" rel="noopener" style="display:none;">Open in Maps</a>
+              <span class="coord-badge" id="coordBadge" style="display:none;"></span>
+            </div>
+            <div class="map-shell">
+              <div id="bookingMap"></div>
+              <div class="map-fallback" id="mapFallback" style="display:none;">
+                <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4 3 6v15l6-2 6 2 6-2V4l-6 2-6-2Z"/><path d="M9 4v15M15 6v15"/></svg>
+                <strong>The map could not load.</strong>
+                <span>No problem — type your address below and Benson will call if he needs directions.</span>
+              </div>
+              <div class="map-hint">
+                <span id="mapHint">Tap the map or drag the pin to mark the exact gate.</span>
+                <strong>Knysna service area</strong>
+              </div>
+            </div>
+            <div class="field" style="margin-top: 16px; margin-bottom: 0;">
+              <label for="address">Address or landmark</label>
+              <input class="input" id="address" name="address" autocomplete="street-address" placeholder="e.g. Knysna Heights, Knysna — blue gate">
+              <span class="hint">Add a landmark or gate colour if you share GPS. This helps Benson find you faster.</span>
+            </div>
+          </section>
+
+          <section class="form-section">
+            <div class="form-section-head">
+              <span class="step-kicker">4</span>
+              <div><h2>Your details</h2><p>So Benson can confirm the visit and send updates.</p></div>
+            </div>
+            <div class="form-row">
+              <div class="field">
+                <label for="name">Full name</label>
+                <input class="input" id="name" name="name" autocomplete="name" placeholder="Your full name" required>
+              </div>
+              <div class="field">
+                <label for="phone">Phone / WhatsApp</label>
+                <input class="input" id="phone" name="phone" type="tel" autocomplete="tel" placeholder="+27 78 000 0000" required>
+              </div>
+            </div>
+            <div class="field">
+              <label for="email">Email <span class="hint">(optional — for your receipt)</span></label>
+              <input class="input" id="email" name="email" type="email" autocomplete="email" placeholder="you@email.com">
+            </div>
+            <div class="field">
+              <label for="notes">Describe the issue <span class="hint">(optional)</span></label>
+              <textarea class="textarea" id="notes" name="notes" maxlength="1000" placeholder="e.g. The kitchen tap is dripping and the cabinet under the sink is getting wet. Please bring a replacement washer."></textarea>
+              <span class="char-count"><span id="notesCount">0</span>/1000</span>
+            </div>
+            <div class="field">
+              <span class="label">Photos of the issue <span class="hint">(optional, up to 3)</span></span>
+              <div class="file-drop" id="photoDrop" role="button" tabindex="0" aria-label="Add photos">
+                <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l1.6-2.4h6.8L17 8h3a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2Z"/><circle cx="12" cy="13.5" r="3.4"/></svg>
+                <strong>Tap to add photos</strong>
+                <span>Photos help Benson bring the right tools and materials.</span>
+              </div>
+              <input type="file" id="photoInput" accept="image/*" multiple hidden>
+              <div class="file-previews" id="photoPreview"></div>
+            </div>
+
+            <div id="accountFields" style="display:none;">
+              <div class="divider"></div>
+              <p class="small" style="margin-bottom: 12px;"><strong>Optional:</strong> create an account so this booking and its receipt stay in your profile. Already have one? <a href="login.html?next=book.html">Sign in</a>.</p>
+              <div class="field" style="margin-bottom: 0;">
+                <label for="newPassword">Choose a password</label>
+                <input class="input" id="newPassword" name="newPassword" type="password" autocomplete="new-password" minlength="8" placeholder="At least 8 characters">
+              </div>
+            </div>
+          </section>
+
+          <section class="form-section">
+            <div class="form-section-head">
+              <span class="step-kicker">5</span>
+              <div><h2>Payment</h2><p id="paymentIntro">Secure your slot with Mobile Money. The base fee is deducted from the final bill.</p></div>
+            </div>
+            <div id="quotePanel" style="display:none;">
+              <div class="quote-box">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L20 8l-4-4L4 16v4Z"/><path d="M13.5 6.5l4 4"/></svg>
+                <span><strong>This service is quoted on site.</strong><br>No payment is needed now. Benson will inspect the job, agree the price with you, then confirm the visit — you can pay by Mobile Money or cash after the quote.</span>
+              </div>
+            </div>
+            <div id="paymentPanel">
+              <div class="pay-methods">
+                <div class="pay-method">
+                  <input type="radio" name="paymentMethod" id="payMtn" value="mtn" checked>
+                  <label for="payMtn">
+                    <span class="pay-logo mtn">MTN</span>
+                    <span><strong>MTN MoMo</strong><span>Approve the prompt on your phone</span></span>
+                    <span class="check-dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l4.7 4.7L19.5 6.8"/></svg></span>
+                  </label>
+                </div>
+                <div class="pay-method">
+                  <input type="radio" name="paymentMethod" id="payAirtel" value="airtel">
+                  <label for="payAirtel">
+                    <span class="pay-logo airtel">airtel</span>
+                    <span><strong>Airtel Money</strong><span>Approve the prompt on your phone</span></span>
+                    <span class="check-dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l4.7 4.7L19.5 6.8"/></svg></span>
+                  </label>
+                </div>
+              </div>
+              <div class="field" style="margin-top: 16px; margin-bottom: 0;">
+                <label for="paymentPhone">Mobile Money number</label>
+                <input class="input" id="paymentPhone" name="paymentPhone" type="tel" inputmode="numeric" autocomplete="tel" placeholder="Number that will approve the payment">
+                <span class="hint">A payment prompt is sent to this number. You can use a different number from your contact phone.</span>
+              </div>
+            </div>
+          </section>
+
+          <button class="btn btn-primary btn-lg btn-block" type="submit" id="submitBooking">Review &amp; book</button>
+          <p class="small muted center" style="margin: 12px 0 0;">By booking you agree to Benson confirming the final scope and price on site if extra work is needed.</p>
+        </form>
+
+        <aside class="summary-card">
+          <h3>Your booking</h3>
+          <div class="summary-row"><span>Service</span><strong id="sumService">—</strong></div>
+          <div class="summary-row"><span>Date</span><strong id="sumDate">—</strong></div>
+          <div class="summary-row"><span>Time</span><strong id="sumTime">—</strong></div>
+          <div class="summary-row"><span>Location</span><strong id="sumAddress">Not shared yet</strong></div>
+          <div class="summary-row"><span>Payment</span><strong id="sumPayment">MTN MoMo</strong></div>
+          <div class="summary-total"><span id="sumTotalLabel">Base call-out fee</span><strong id="sumTotal">—</strong></div>
+          <div class="summary-note" id="sumNote">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.8 20 6v6c0 5-3.4 8.2-8 9.2C7.4 20.2 4 17 4 12V6l8-3.2Z"/><path d="M8.6 12l2.3 2.3 4.6-4.6"/></svg>
+            <span>The call-out fee secures your slot. Any extra materials or work are agreed with you first.</span>
+          </div>
+          <div class="secure-line">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2.5"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+            Mobile Money · no card details stored
+          </div>
+        </aside>
+      </div>
+
+      <section id="confirmSection" style="display:none;">
+        <div class="confirm-card" id="confirmCard"></div>
+      </section>
+    </div>
+  </main>
+
+  <div class="gate" id="paymentGate" style="display:none;" role="dialog" aria-modal="true" aria-labelledby="gateTitle">
+    <div class="gate-card">
+      <div class="gate-icon pulse-ring">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2.5"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+      </div>
+      <h2 id="gateTitle">Check your phone</h2>
+      <p id="gateText">A Mobile Money prompt has been sent. Enter your PIN on your phone to approve the booking.</p>
+      <div class="gate-demo" id="gateDemo">
+        <strong>Demo payment mode</strong>
+        <p>This build is not connected to a live Mobile Money account yet. Use the button below to simulate the provider’s success callback and confirm the booking.</p>
+        <button type="button" class="btn btn-primary btn-block" id="approveDemo">Simulate Mobile Money approval</button>
+      </div>
+      <button type="button" class="btn btn-outline btn-block" id="gateLater" style="margin-top: 10px;">I’ll approve it later</button>
+      <p class="tiny muted" style="margin: 12px 0 0;">Booking ref <strong id="gateRef">—</strong> · Keep this page open while you approve.</p>
+    </div>
+  </div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="assets/js/common.js"></script>
+  <script src="assets/js/book.js"></script>
+</body>
+</html>
